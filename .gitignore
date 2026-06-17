@@ -1,0 +1,31 @@
+# large data — tracked separately (e.g. DVC, cloud storage)
+real_data/
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# virtual environments
+.venv/
+venv/
+env/
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# jupyter
+.ipynb_checkpoints/
