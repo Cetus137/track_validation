@@ -37,6 +37,7 @@ METRICS = {
     "weighted_identity_overlap":             ("WIO",           "#2166ac", "-",  "o"),
     "positional_weighted_identity_overlap":  ("PWIO",          "#6a3d9a", "-.", "D"),
     "rank_correlation":                      ("RC",            "#b2182b", "--", "s"),
+    "penalised_rank_correlation":            ("PRC",           "#d6604d", "--", "P"),
     "track_survival":                        ("Track survival","#1b7837", ":",  "^"),
 }
 
@@ -82,9 +83,9 @@ axes[0].set_yticklabels(["0.4", "0.6", "0.8", "1.0"], fontsize=7)
 # legend — single shared legend above centre panel
 handles, labels = axes[0].get_legend_handles_labels()
 fig.legend(handles, labels,
-           loc="upper center", ncol=4, frameon=False,
+           loc="upper center", ncol=5, frameon=False,
            fontsize=7.5, bbox_to_anchor=(0.53, 1.01),
-           handlelength=2.2, columnspacing=1.2)
+           handlelength=2.0, columnspacing=1.0)
 
 # ── save ──────────────────────────────────────────────────────────────────────
 out = Path("outputs")

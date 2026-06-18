@@ -36,6 +36,7 @@ METRIC_KEYS = [
     ("weighted_identity_overlap",            "WIO",           "#2166ac"),
     ("positional_weighted_identity_overlap", "PWIO",          "#6a3d9a"),
     ("rank_correlation",                     "RC",            "#b2182b"),
+    ("penalised_rank_correlation",           "PRC",           "#d6604d"),
     ("track_survival",                       "Track survival","#1b7837"),
 ]
 # ---------------------------------------------------------------------------
@@ -178,7 +179,8 @@ def plot_vs_z(
     plot_metrics = [(k, l, c) for k, l, c in METRIC_KEYS
                     if k in ("weighted_identity_overlap",
                              "positional_weighted_identity_overlap",
-                             "rank_correlation")]
+                             "rank_correlation",
+                             "penalised_rank_correlation")]
 
     fig, axes = plt.subplots(1, len(plot_metrics),
                              figsize=(5 * len(plot_metrics), 5), sharey=False)

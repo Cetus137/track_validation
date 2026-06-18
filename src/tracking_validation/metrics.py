@@ -724,19 +724,34 @@ def compute_neighbour_continuity_observed(
                 pos_t1 = [neighbours1.index(s) for s in shared]
                 correlation[ti, col] = _spearman(pos_t0, pos_t1)
 
-            # topological RC: absorb biological exchanges via successor matching
-            if len(dists0) >= 2:
-                pos_i_t0 = id_to_pos0[cid]
-                trc_correlation[ti, col] = _topological_rank_correlation_cell(
-                    neighbours0, dists0, neighbours1,
-                    id_to_pos0, pos_i_t0, successor_distance_factor,
-                )
+            # penalised RC: absent t0-neighbours receive a distance-proportional
+            # penalty rank.  A neighbour that was very close at t0 and then
+            # disappeared gets the worst possible rank (strong penalty); one
+            # that was near the neighbourhood cutoff gets only a mild penalty
+            # (it may simply have drifted outside).  The reference distance is
+            # max_neighbour_distance if set, otherwise the furthest t0 neighbour.
+            if n_valid0 >= 2:
+                nb1_rank  = {j: r for r, j in enumerate(neighbours1)}
+                n1        = len(neighbours1)
+                ref_dist  = (max_neighbour_distance
+                             if max_neighbour_distance is not None
+                             else max(dists0))
+                ranks_t0  = list(range(n_valid0))
+                ranks_t1  = []
+                for r, (j, d) in enumerate(zip(neighbours0, dists0)):
+                    if j in nb1_rank:
+                        ranks_t1.append(nb1_rank[j])
+                    else:
+                        weight  = max(0.0, 1.0 - d / ref_dist)
+                        penalty = n_valid0 + round(weight * (max(n_valid0, n1) - n_valid0))
+                        ranks_t1.append(penalty)
+                trc_correlation[ti, col] = _spearman(ranks_t0, ranks_t1)
 
     return {
         "weighted_identity_overlap":             weighted_identity,
         "positional_weighted_identity_overlap":  positional_wio,
         "rank_correlation":                      correlation,
-        "topological_rank_correlation":          trc_correlation,
+        "penalised_rank_correlation":            trc_correlation,
         "cell_ids":                              np.array(all_ids),
         "track_survival":                        track_survival,
     }
